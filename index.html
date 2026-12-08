@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Friday Attendance</title>
+  <meta name="theme-color" content="#0f766e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Friday Attendance</h1>
+    <button id="installBtn" class="ghost" hidden>Install</button>
+  </header>
+
+  <main>
+    <section id="view-dashboard">
+      <p class="muted" id="nextClass"></p>
+      <h2 id="lastClassTitle"></h2>
+      <div class="cards" id="lastClassCards"></div>
+      <h2>Overall</h2>
+      <div class="cards" id="overallCards"></div>
+      <h2>Recent sabaq</h2>
+      <ul class="list" id="recentList"></ul>
+    </section>
+
+    <section id="view-attendance" hidden>
+      <div id="sabaqListView">
+        <h2>Select a sabaq</h2>
+        <ul class="tiles" id="sabaqList"></ul>
+        <button id="addSabaq">+ Add sabaq</button>
+      </div>
+
+      <div id="sabaqDetail" hidden>
+        <div class="row">
+          <button id="backToList" class="ghost">‹ All sabaq</button>
+          <button id="removeSabaq" class="ghost" hidden>Remove sabaq</button>
+        </div>
+        <h2 id="sabaqTitle"></h2>
+        <label>Class date (Friday)<input type="date" id="dateInput"></label>
+        <p class="muted" id="summary" role="status"></p>
+        <div class="row">
+          <button id="allPresent">Mark all present</button>
+          <button id="clearDay" class="ghost">Clear attendance</button>
+        </div>
+        <input type="search" id="attSearch" placeholder="Search name, phone or area" aria-label="Search students">
+        <ul class="list" id="attList"></ul>
+      </div>
+    </section>
+
+    <section id="view-students" hidden>
+      <form id="studentForm" autocomplete="off">
+        <h2 id="formTitle">Add student</h2>
+        <label>Name in Urdu (نام)<input name="name" lang="ur" dir="rtl" required maxlength="80" placeholder="نام"></label>
+        <label>Phone<input name="phone" type="tel" required maxlength="30"></label>
+        <label>Area (optional)<input name="area" maxlength="80"></label>
+        <p class="error" id="formError" role="alert"></p>
+        <div class="row">
+          <button type="submit" id="saveStudent">Add student</button>
+          <button type="button" class="ghost" id="cancelEdit" hidden>Cancel</button>
+        </div>
+      </form>
+      <h2 id="studentCount"></h2>
+      <input type="search" id="stuSearch" placeholder="Search name, phone or area" aria-label="Search students">
+      <ul class="list" id="stuList"></ul>
+    </section>
+
+    <section id="view-export" hidden>
+      <h2>Attendance sheet (حاضری)</h2>
+      <p class="muted">The register in the printed format, as a PDF with names, marks and totals.</p>
+      <form id="infoForm" autocomplete="off">
+        <label>Teacher name (معلمہ کا نام)<input name="teacher" lang="ur" dir="rtl" maxlength="60"></label>
+        <label>Tribe / area (قبیلہ / علاقہ)<input name="area" lang="ur" dir="rtl" maxlength="60"></label>
+        <label>City (شہر)<input name="city" lang="ur" dir="rtl" maxlength="40"></label>
+        <label>Province (صوبہ)<input name="province" lang="ur" dir="rtl" maxlength="40"></label>
+        <label>Halqa code (حلقہ کوڈ)<input name="code" lang="ur" dir="rtl" maxlength="40"></label>
+      </form>
+      <button id="pdfBtn">Download sheet (PDF)</button>
+
+      <h2>Export Excel sheet</h2>
+      <label>Period<select id="period"></select></label>
+      <p class="muted">Includes the attendance register, a sabaq-by-sabaq summary and the student list.</p>
+      <button id="exportBtn">Download .xlsx</button>
+
+      <h2>Backup</h2>
+      <p class="muted">Data is saved only on this device. Download a backup regularly, and use it to move to another phone.</p>
+      <div class="row">
+        <button id="backupBtn">Download backup</button>
+        <label class="filebtn">Restore backup<input type="file" id="restoreInput" accept=".json,application/json"></label>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button data-view="dashboard">Dashboard</button>
+    <button data-view="attendance">Attendance</button>
+    <button data-view="students">Students</button>
+    <button data-view="export">Export</button>
+  </nav>
+
+  <dialog id="confirmDialog">
+    <form method="dialog">
+      <p id="confirmText"></p>
+      <div class="row">
+        <button value="no" class="ghost">Cancel</button>
+        <button value="yes" class="danger">Yes, continue</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" role="status"></div>
+
+  <script src="xlsx.js"></script>
+  <script src="sheet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
