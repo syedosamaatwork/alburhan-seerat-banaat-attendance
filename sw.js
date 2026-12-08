@@ -1,5 +1,5 @@
 // Network first so updates show up; cached copy when offline.
-const CACHE = 'friday-attendance-v11';
+const CACHE = 'friday-attendance-v12';
 const ASSETS = ['./', 'index.html', 'styles.css', 'app.js', 'xlsx.js', 'sheet.js', 'logo.png', 'manifest.webmanifest',
   'icons/app-192-v2.png', 'icons/app-512-v2.png', 'icons/apple-touch-180-v2.png'];
 
