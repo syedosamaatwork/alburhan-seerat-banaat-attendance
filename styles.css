@@ -1,4 +1,9 @@
 :root {
+  --bg: #f4f6f6; --card: #fff; --text: #16211f; --muted: #5d6b68; --line: #dde4e2;
+  --accent: #0f766e; --on-accent: #fff; --present: #15803d; --absent: #b91c1c; --leave: #a16207;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
   --bg: #101514; --card: #1a2220; --text: #e7eeec; --muted: #9aaba7; --line: #2c3835;
   --accent: #2dd4bf; --on-accent: #062b27; --present: #4ade80; --absent: #f87171; --leave: #facc15;
   color-scheme: dark;
@@ -7,11 +12,17 @@
 [hidden] { display: none !important; }
 body { margin: 0; font: 16px/1.4 system-ui, sans-serif; background: var(--bg); color: var(--text); }
 header, main { max-width: 640px; margin: 0 auto; padding: 12px 16px; }
-header { display: flex; justify-content: space-between; align-items: center; }
+/* logo left, title in the middle, theme button right */
+header { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px; }
+header h1 { text-align: center; }
+#themeBtn { width: 44px; padding: 0; border-color: var(--line); }
+#themeBtn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#themeBtn .sun, :root[data-theme="dark"] #themeBtn .moon { display: none; }
+:root[data-theme="dark"] #themeBtn .sun { display: block; }
+#installBtn { grid-column: 1 / -1; justify-self: center; }
 main { padding-bottom: 96px; }
 h1 { font-size: 1.25rem; margin: 0; }
-.brand { display: flex; align-items: center; gap: 10px; }
-.brand img { display: block; }
+.logo { display: block; }
 h2 { font-size: 1rem; margin: 20px 0 8px; }
 .muted { color: var(--muted); margin: 6px 0; }
 .error { color: var(--absent); margin: 4px 0; }

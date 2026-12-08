@@ -1,6 +1,6 @@
 // Network first so updates show up; cached copy when offline.
-const CACHE = 'friday-attendance-v14';
-const ASSETS = ['./', 'index.html', 'styles.css', 'app.js', 'xlsx.js', 'sheet.js', 'logo.png', 'manifest.webmanifest',
+const CACHE = 'friday-attendance-v17';
+const ASSETS = ['./', 'index.html', 'styles.css', 'app.js', 'theme.js', 'xlsx.js', 'sheet.js', 'logo.png', 'manifest.webmanifest',
   'icons/app-192-v3.png', 'icons/app-512-v3.png', 'icons/app-512-v2.png', 'icons/apple-touch-180-v2.png'];
 
 self.addEventListener('install', (e) => {
