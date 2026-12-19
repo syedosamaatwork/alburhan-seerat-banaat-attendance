@@ -345,14 +345,21 @@ function renderStudents() {
 
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
-// one name per line; a CSV keeps only its first column
+// one name per line. In a CSV the column headed "Name" (or نام) is used,
+// otherwise the first column that is not just a number.
+function cells(line) {
+  const found = line.replace(/\uFEFF/g, '').match(/("(?:[^"]|"")*"|[^,;\t]*)([,;\t]|$)/g) || [];
+  return found.map((cell) => cell.replace(/[,;\t]$/, '').replace(/"/g, '').trim());
+}
+
 function parseNames(text) {
-  return text.split(/\r?\n/)
-    .map((line) => line.split(/[,;\t]/)[0]
-      .replace(/["\uFEFF]/g, '')
-      .replace(/^\s*\p{Nd}+\s*[.)\-۔:]?\s*/u, '') // list numbers such as "1." or "۲۔"
-      .trim().slice(0, 80))
-    .filter((name) => name && name !== 'نام' && name.toLowerCase() !== 'name');
+  const rows = text.split(/\r?\n/).map(cells);
+  const column = (rows[0] || []).findIndex((cell) => /^(name|نام)$/i.test(cell));
+  if (column >= 0) rows.shift();
+  return rows
+    .map((row) => (column >= 0 ? row[column] : row.find((cell) => /\p{L}/u.test(cell))) || '')
+    .map((name) => name.replace(/^\s*\p{Nd}+\s*[.)\-۔:]?\s*/u, '').trim().slice(0, 80)) // list numbers such as "1." or "۲۔"
+    .filter(Boolean);
 }
 
 $('bulkAdd').onclick = () => {
