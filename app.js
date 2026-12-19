@@ -343,6 +343,53 @@ function renderStudents() {
   if (!list.length) $('stuList').replaceChildren(empty(db.students.length ? 'No student matches.' : 'No students yet.'));
 }
 
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+// one name per line; a CSV keeps only its first column
+function parseNames(text) {
+  return text.split(/\r?\n/)
+    .map((line) => line.split(/[,;\t]/)[0]
+      .replace(/["\uFEFF]/g, '')
+      .replace(/^\s*\p{Nd}+\s*[.)\-۔:]?\s*/u, '') // list numbers such as "1." or "۲۔"
+      .trim().slice(0, 80))
+    .filter((name) => name && name !== 'نام' && name.toLowerCase() !== 'name');
+}
+
+$('bulkAdd').onclick = () => {
+  const names = parseNames($('bulkNames').value);
+  if (!names.length) { $('bulkResult').textContent = 'Type or paste at least one name.'; return; }
+  const known = new Set(db.students.map((s) => s.name));
+  const notUrdu = [];
+  let added = 0, repeated = 0;
+  for (const name of names) {
+    if (/\p{Script=Latin}/u.test(name)) { notUrdu.push(name); continue; }
+    if (known.has(name)) { repeated++; continue; }
+    known.add(name);
+    db.students.push({ id: newId(), name, phone: '', area: '' });
+    added++;
+  }
+  if (added) { navigator.storage?.persist?.(); save(); }
+  // names that need fixing stay in the box
+  $('bulkNames').value = notUrdu.join('\n');
+  $('bulkResult').textContent = [
+    `${added} added.`,
+    repeated ? `${repeated} skipped, already in the list.` : '',
+    notUrdu.length ? `${notUrdu.length} not added: write these in Urdu.` : '',
+  ].filter(Boolean).join(' ');
+  renderStudents();
+};
+
+$('bulkFile').onchange = async (e) => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  const names = parseNames(await file.text());
+  $('bulkNames').value = names.join('\n');
+  $('bulkResult').textContent = names.length
+    ? `${names.length} names loaded. Check them, then tap "Add all names".`
+    : 'No names found in that file.';
+};
+
 form.onsubmit = (e) => {
   e.preventDefault();
   const name = form.elements.name.value.trim();
@@ -350,9 +397,9 @@ form.onsubmit = (e) => {
   const area = form.elements.area.value.trim();
   const digits = phone.replace(/\D/g, '');
   const fail = (message) => { $('formError').textContent = message; };
-  if (!name || !phone) return fail('Name and phone are required.');
+  if (!name) return fail('Name is required.');
   if (/\p{Script=Latin}/u.test(name)) return fail('Please write the name in Urdu.');
-  if (digits.length < 7) return fail('Enter a valid phone number.');
+  if (phone && digits.length < 7) return fail('Enter a valid phone number, or leave it empty.');
   // brothers and sisters may share a phone, so only the same name and phone is a duplicate
   if (db.students.some((s) => s.id !== editingId && s.name.toLowerCase() === name.toLowerCase() && s.phone.replace(/\D/g, '') === digits)) {
     return fail('This student is already added.');
@@ -360,8 +407,7 @@ form.onsubmit = (e) => {
   if (editingId) {
     Object.assign(db.students.find((s) => s.id === editingId), { name, phone, area });
   } else {
-    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-    db.students.push({ id, name, phone, area });
+    db.students.push({ id: newId(), name, phone, area });
     navigator.storage?.persist?.();
   }
   save();

@@ -61,7 +61,7 @@
       <form id="studentForm" autocomplete="off">
         <h2 id="formTitle">Add student</h2>
         <label>Name in Urdu (نام)<input name="name" lang="ur" dir="rtl" required maxlength="80" placeholder="نام"></label>
-        <label>Phone<input name="phone" type="tel" required maxlength="30"></label>
+        <label>Phone (optional)<input name="phone" type="tel" maxlength="30"></label>
         <label>Area (optional)<input name="area" maxlength="80"></label>
         <p class="error" id="formError" role="alert"></p>
         <div class="row">
@@ -69,6 +69,18 @@
           <button type="button" class="ghost" id="cancelEdit" hidden>Cancel</button>
         </div>
       </form>
+
+      <details id="bulkBox">
+        <summary>Add many students (names only)</summary>
+        <label for="bulkNames">One name per line, in Urdu</label>
+        <textarea id="bulkNames" lang="ur" dir="rtl" rows="8"></textarea>
+        <div class="row">
+          <button type="button" id="bulkAdd">Add all names</button>
+          <label class="filebtn">Choose file (.txt / .csv)<input type="file" id="bulkFile" accept=".txt,.csv,text/plain,text/csv"></label>
+        </div>
+        <p class="muted" id="bulkResult" role="status"></p>
+      </details>
+
       <h2 id="studentCount"></h2>
       <input type="search" id="stuSearch" placeholder="Search name, phone or area" aria-label="Search students">
       <ul class="list" id="stuList"></ul>

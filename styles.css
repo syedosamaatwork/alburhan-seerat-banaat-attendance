@@ -36,6 +36,9 @@ button:disabled { opacity: .4; cursor: default; }
 button.ghost { background: transparent; color: var(--accent); }
 button.danger { background: var(--absent); border-color: var(--absent); color: var(--bg); }
 input, select { width: 100%; padding: 8px 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); }
+details { margin-top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; }
+summary { padding: 12px 0; cursor: pointer; color: var(--accent); font-weight: 600; }
+textarea { width: 100%; font: inherit; line-height: 2; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); resize: vertical; margin-top: 4px; }
 label { display: block; margin-bottom: 8px; color: var(--muted); }
 .filebtn { margin: 0; color: var(--on-accent); position: relative; overflow: hidden; }
 .filebtn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
